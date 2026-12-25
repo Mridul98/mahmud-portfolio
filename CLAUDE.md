@@ -1,43 +1,22 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Static portfolio for Mahmud Nabi (Senior Data Engineer). Vanilla HTML/CSS/JS, no build tools. Serve with `python3 -m http.server 8000`.
 
-## Overview
+## Design: "Bold results-first" (deep navy + warm coral)
 
-Static personal portfolio website for Mahmud Nabi (Senior Data Engineer). No build tools, bundlers, or package managers — pure HTML, CSS, and vanilla JavaScript.
+Light body (white / #F6F4F1), navy hero, case-study section accents and contact band, one coral accent (#FF6B4A) for CTAs and key numbers. Fonts: Manrope (headings), Inter (body), JetBrains Mono (small labels) from Google Fonts.
 
-## Development
+## Structure
 
-Serve locally with any static file server:
-```bash
-python3 -m http.server 8000
-# or
-npx serve .
-```
+- `index.html` - sticky nav with "Hire me" CTA; hero (name, role, value line, stack, email + resume CTAs, relocate-to-Germany badge, 4 proof numbers); Work (case-study cards: Problem / What I did / Result, with a metric badge); Projects (UniDrive featured, 4 GitHub cards, article link); Skills; Background (about, education, languages, certifications); Contact band; footer with low-prominence details (date of birth, citizenship, hobbies).
+- `css/main.css` - tokens (`:root`), base, nav, section layout, footer. Contrast notes are in the token comments.
+- `css/components.css` - buttons, hero, proof numbers, `.case` cards, `.proj` cards, skills, background, contact band, responsive breakpoints (960px, 768px, 420px).
+- `css/animations.css` - short entrance animation on hero only; disabled under `prefers-reduced-motion`. Content is visible without JS (no scroll-reveal).
+- `js/main.js` - mobile menu (aria-expanded, Escape closes) and smooth in-page scrolling.
+- `assets/` - profile photo, Shohoz logo, resume PDF (`assets/resume/mahmud_resume_2026.pdf`).
 
-No build, lint, or test commands exist.
+## Conventions
 
-## Architecture
-
-- `index.html` — Single-page site with all content (nav, hero, about, skills, experience, projects, education, contact, footer)
-- `css/main.css` — CSS custom properties (design tokens in `:root`), layout, typography, responsive styles
-- `css/components.css` — Skill tags, experience cards, project cards, certifications, drawer, update chips, responsive breakpoints
-- `css/animations.css` — Fade-in animation keyframes
-- `js/main.js` — Mobile menu toggle, IntersectionObserver-based scroll animations, smooth scroll
-- `js/projects.js` — Slide-out drawer for work history project details (`openDrawer()`/`closeDrawer()` via inline `onclick`). Drawer closes via X button, backdrop click, or Escape key. Scroll is trapped inside the drawer when open.
-- `js/updates.js` — Hero notification chips that scroll to Featured Projects or blog article sections. Configurable via `FEATURED_PROJECTS` and `LATEST_BLOG` objects. Chips are dismissible (localStorage) and highlight target cards with a blink animation.
-- `assets/images/` — Profile photo, company logos (e.g. `shohoz-logo.png`)
-- `assets/resume/` — Downloadable resume PDF
-
-## Key Conventions
-
-- Dark theme using CSS custom properties (`--bg-primary`, `--accent-primary`, etc.)
-- Scroll reveal uses `.fade-in` class + IntersectionObserver adding `.visible`
-- SVG icons are inlined directly in HTML (no icon library)
-- No frameworks or dependencies — keep it vanilla
-- Featured Project cards are `<a>` tags wrapping the entire card (clickable to GitHub). Nested links use `<span onclick>` with `stopPropagation` to avoid invalid nested `<a>` elements.
-- Work history project details use a slide-out drawer (`.drawer`) instead of inline accordion expand
-- Company logos: Optimizely uses inline SVG, Shohoz uses a PNG from `assets/images/`
-- Type badges (`.project-type`, `.cert-type`) indicate project/certification category
-- Responsive: at ≤768px "View Details" text hides leaving only `>` chevron; at ≤400px further size reductions
-- z-index hierarchy: nav=1000, drawer-backdrop=1001, drawer=1002
+- Add a work item by copying an `<article class="case">`; keep numbers to facts already stated on the site.
+- External links use `target="_blank" rel="noopener noreferrer"`. No inline event handlers, no third-party scripts.
+- The old slide-out drawer (`projects.js`) and hero update chips (`updates.js`) were removed; case details are always visible inline.
