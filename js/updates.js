@@ -16,6 +16,7 @@
 var FEATURED_PROJECTS = {
     scrollTo: "projects",
     highlight: [
+        "project-unidrive",
         "project-dbt-salesforce-formula-toolkit",
         "project-async-snowflake-connector-python"
     ]
